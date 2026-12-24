@@ -4,6 +4,12 @@ export const dispatch = (name, target = document, {bubbles = true, cancelable = 
   return !event.defaultPrevented
 }
 
+export const htmlFragment = html => {
+  const template = document.createElement('template')
+  template.innerHTML = html
+  return template.content
+}
+
 export class TurboConfirmError extends Error {
   name = 'TurboConfirmError'
 

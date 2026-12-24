@@ -1,0 +1,4 @@
+- markup = '<img src="x" onerror="document.body.dataset.injected = true">'
+.container.flex.gap-md
+  = button_to 'As Text', '#', data: { turbo_confirm: markup, confirm_details: markup, confirm_button: markup }
+  = button_to 'As HTML', '#', data: { turbo_confirm: 'Are you sure?', confirm_details_html: tag.p(safe_join(['This is ', tag.strong('permanent')])) }

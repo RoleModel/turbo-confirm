@@ -46,7 +46,7 @@ test('Turbo Confirmation Integration', async ({ page }) => {
   await expect(dialog).toBeVisible()
   await expect(dialog).not.toContainText(defaultContent)
   await expect(dialog.locator('#confirm-title')).toContainText('Are you sure you want to delete this todo?')
-  await expect(dialog.locator('#confirm-body')).toContainText(todos[0]['body'])
+  await expect(dialog.locator('#confirm-body p')).toHaveText(todos[0]['body'])
 
   // delete first todo
   await dialog.getByRole('button', {name: 'Delete ToDo'}).click()

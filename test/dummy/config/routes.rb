@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     get :div, on: :collection # div/css based confirm
     get :dialog, on: :collection # dialog element based confirm
     get :custom, on: :collection # custom confirm
+    get :markup, on: :collection # markup in data attributes
   end
 
   root to: 'todos#index'

@@ -83,7 +83,7 @@ example in [slim] templating syntax:
     method: :delete,
     data: { \
       turbo_confirm: 'The following ToDo will be permanently deleted.',
-      confirm_details: simple_format(todo.content),
+      confirm_details: todo.content,
       confirm_button: 'Delete ToDo',
     }
 ```
@@ -92,6 +92,22 @@ See also [this discussion][custom-slot-discussion], for instructions on defining
 
 > [!TIP]
 > we recommend populating your dialog template with sensible default content and only triggering the dynamic ContentSlots where necessary. See the [example template](#example-template) for reference.
+
+### Rendering HTML
+
+Content is displayed as plain text, so it's safe to include text that a user entered. To render HTML in a ContentSlot, add `-html` to its attribute name.
+
+```ruby
+  = button_to 'Delete ToDo', todo_path(todo),
+    method: :delete,
+    data: { \
+      turbo_confirm: 'The following ToDo will be permanently deleted.',
+      confirm_details_html: simple_format(todo.content),
+    }
+```
+
+> [!WARNING]
+> Only pass HTML that is escaped or sanitized on the server, like the output of `simple_format`. Rails escapes the attribute itself, but the browser decodes it again before **Turbo-Confirm** reads it.
 
 ## Manual Usage
 
@@ -115,7 +131,7 @@ const tc = new TurboConfirm({ /* Any Custom Configuration */ })
 tc.confirm()
 ```
 
-**Turbo-Confirm** has one additional public method, `confirmWithContent` that expects a _contentMap_ object where the keys are content slot selectors and the values are the content you want displayed in each selected element.
+**Turbo-Confirm** has one additional public method, `confirmWithContent` that expects a _contentMap_ object where the keys are content slot selectors and the values are the content you want displayed in each selected element. Strings are displayed as plain text. To display HTML, pass a DOM [Node][mdn-node] instead.
 
 e.g.
 
@@ -283,6 +299,7 @@ Each of these tasks is also accessible via [Rake], if you prefer. Run `rake -T` 
 [slim]: https://github.com/slim-template/slim
 [Stimulus]: https://github.com/hotwired/stimulus/
 [mdn-promise]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+[mdn-node]: https://developer.mozilla.org/en-US/docs/Web/API/Node
 [mdn-dialog]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog/
 [mdn-inert]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert
 [Optics]: https://github.com/RoleModel/optics/

@@ -18,7 +18,7 @@ export default class ConfirmationController {
 
     for(const [selector, content] of Object.entries(contentMap)) {
       const target = this.element.querySelector(selector)
-      if (target && content) target.innerHTML = content
+      if (target && content) target.replaceChildren(content)
     }
 
     this.#setupListeners()

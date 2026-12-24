@@ -140,7 +140,7 @@ test.describe('direct invocation', () => {
     page.evaluate(`
       const tc = new TurboConfirm()
       const contentMap = {
-        '#confirm-body': '<p>This is <strong>Permanent</strong>!</p>',
+        '#confirm-body': document.createRange().createContextualFragment('<p>This is <strong>Permanent</strong>!</p>'),
         '#confirm-accept': 'Yolo!'
       }
 
@@ -156,6 +156,7 @@ test.describe('direct invocation', () => {
     await expect(dialog).toBeVisible()
     await expect(dialog.locator('#confirm-title')).toContainText('Are you sure?')
     await expect(dialog.locator('#confirm-body')).toContainText('This is Permanent!')
+    await expect(dialog.locator('#confirm-body strong')).toHaveText('Permanent')
     await expect(dialog.locator('#confirm-cancel')).toContainText('Cancel')
 
     await dialog.getByText('Yolo!').click()
@@ -163,6 +164,22 @@ test.describe('direct invocation', () => {
     await expect(dialog).toBeHidden()
     await expect(dialog).toContainText(defaultContent)
     await expect(header).toContainText('Confirm With Content')
+  })
+
+  test('shows markup in a string as text', async ({ page }) => {
+    await page.goto('/confirms/div')
+
+    const markup = `<img src="x" onerror="document.body.dataset.injected = true">`
+
+    page.evaluate(markup => {
+      const tc = new window.TurboConfirm()
+      tc.confirmWithContent({ '#confirm-title': markup, '#confirm-body': markup, '#confirm-accept': markup })
+    }, markup)
+
+    await expect(page.locator('#confirm-title')).toHaveText(markup)
+    await expect(page.locator('#confirm-body')).toHaveText(markup)
+    await expect(page.locator('#confirm-accept')).toHaveText(markup)
+    await expect(page.locator('body')).not.toHaveAttribute('data-injected')
   })
 
   test.describe('using custom config', () => {
@@ -184,7 +201,7 @@ test.describe('direct invocation', () => {
           hideConfirmCallback: null
         })
 
-        tc.confirm('<strong>Replacement Content</strong>').then(response => {
+        tc.confirm('Replacement Content').then(response => {
           if (response) {
             document.querySelector('[data-testid="header"]').innerHTML = 'Custom Confirm Accepted'
           } else {
@@ -251,10 +268,10 @@ test.describe('direct invocation', () => {
         })
 
         const contentMap = {
-          '#modal-body': \`
+          '#modal-body': document.createRange().createContextualFragment(\`
             <h2 id="custom-title">Are You Absolutely Sure?</h2>
             <p id="custom-message">This can't be undone.</p>
-          \`
+          \`)
         }
 
         tc.confirmWithContent(contentMap).then(response => {

@@ -1,4 +1,5 @@
 import ConfirmationController from './ConfirmationController.js'
+import { htmlFragment } from './utils.js'
 
 export class TurboConfirm {
   #controller
@@ -34,7 +35,7 @@ export class TurboConfirm {
   /**
    * Present a confirmation challenge to the user.
    * @public
-   * @param {string} [message] - The main challenge message; Value of `data-turbo-confirm` attribute.
+   * @param {string|Node} [message] - The main challenge message; Value of `data-turbo-confirm` attribute. Strings are shown as text.
    * @param {HTMLFormElement} [_formElement] - (ignored) `form` element that contains the submitter.
    * @param {HTMLElement} [submitter] - button of input of type submit that triggered the form submission.
    * @returns {Promise<boolean>} - A promise that resolves to true if the user accepts the challenge or false if they deny it.
@@ -49,7 +50,7 @@ export class TurboConfirm {
   /**
    * Present a confirmation challenge to the user.
    * @public
-   * @param {Object} contentMap - A map of CSS selectors to HTML content to be inserted into the dialog.
+   * @param {Object<string, string|Node>} contentMap - A map of CSS selectors to content to be inserted into the dialog. Strings are shown as text.
    * @returns {Promise<boolean>} - A promise that resolves to true if the user accepts the challenge or false if they deny it.
    */
   confirmWithContent(contentMap) {
@@ -113,7 +114,10 @@ export class TurboConfirm {
   }
 
   #slotContent(slotName, element) {
-    return element.getAttribute(`data-${this.#config.contentSlots[slotName].contentAttribute}`)
+    const attribute = `data-${this.#config.contentSlots[slotName].contentAttribute}`
+    const html = element.getAttribute(`${attribute}-html`)
+
+    return html ? htmlFragment(html) : element.getAttribute(attribute)
   }
 
   #clickTarget(target) {
