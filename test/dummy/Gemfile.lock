@@ -215,6 +215,8 @@ GEM
       actionpack (>= 5.2)
       activesupport (>= 5.2)
       sprockets (>= 3.0.0)
+    sqlite3 (2.9.6)
+      mini_portile2 (~> 2.8.0)
     sqlite3 (2.9.6-aarch64-linux-gnu)
     sqlite3 (2.9.6-arm-linux-gnu)
     sqlite3 (2.9.6-arm64-darwin)
@@ -276,7 +278,7 @@ DEPENDENCIES
   web-console
 
 RUBY VERSION
-  ruby 4.0.1
+  ruby 4.1.0
 
 BUNDLED WITH
-  4.0.3
+  4.1.4
